@@ -232,15 +232,15 @@ float puddlePatchField(vec2 worldPosition) {
                 0.61,
                 puddleHash21(candidateCell + 139.8)
             );
-            float patch = max(
+            float puddlePatch = max(
                 corePatch,
                 max(
                     max(lobeA, bridgeA),
                     max(lobeB, bridgeB)
                 )
             );
-            patch = max(
-                patch,
+            puddlePatch = max(
+                puddlePatch,
                 max(
                     lobeC,
                     1.0 - smoothstep(
@@ -279,7 +279,7 @@ float puddlePatchField(vec2 worldPosition) {
                 0.70,
                 shapeSeed
             );
-            patch *= 1.0 - notch * notchEnabled * 0.64;
+            puddlePatch *= 1.0 - notch * notchEnabled * 0.64;
 
             float cellEnabled = smoothstep(
                 0.40 - PUDDLE_COVERAGE * 0.24,
@@ -287,7 +287,7 @@ float puddlePatchField(vec2 worldPosition) {
                 puddleHash21(candidateCell - 4.9)
             );
 
-            field = max(field, patch * cellEnabled);
+            field = max(field, puddlePatch * cellEnabled);
         }
     }
 
